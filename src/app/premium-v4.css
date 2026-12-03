@@ -1,0 +1,174 @@
+/* Client Workspace V4 — deliberate, cohesive premium styling.
+   Final override layer: legacy business logic and markup remain intact. */
+:root {
+  --v4-bg:#080f25;
+  --v4-surface:#121d3a;
+  --v4-surface-raised:#1a2a50;
+  --v4-outline:rgba(140,167,236,.19);
+  --v4-white:#f1f5ff;
+  --v4-text:#d6e1f7;
+  --v4-muted:#96a9cb;
+  --v4-accent:#7899ff;
+  --v4-radius:22px;
+  --v4-radius-inner:16px;
+  --v4-motion:cubic-bezier(.2,.83,.3,1);
+}
+/* Motion should explain navigation, not delay or interrupt every incoming API refresh. */
+.ref-view-stage {view-transition-name:none !important}
+.ref-board-card,.ref-board-card:hover,.crm-leads-table tbody tr,.crm-client-table tbody tr,.crm-overview-table tbody tr,.ref-heatmap-row,
+.ref-results-step,.crm-company-directions,.ref-heatmap-cell {filter:none !important}
+.ref-heatmap-cell:hover {filter:none!important}
+.crm-background-glow{filter:none!important;opacity:.34!important}
+.crm-liquid-shell{background:radial-gradient(ellipse at 85% 8%,rgba(22,62,156,.20),transparent 50%),linear-gradient(135deg,#09132a,#090f21 64%,#0b1833)!important}
+.crm-content.ref-content{max-width:1920px!important;padding:35px clamp(20px,2.3vw,48px) 30px!important}
+.crm-topbar.ref-header {background:#0d1730!important;border-bottom:1px solid rgba(122,150,226,.14)!important}
+.crm-sidebar.ref-rail{background:linear-gradient(180deg,#243fa8 0%,#1e3697 55%,#182d7b)!important;box-shadow:inset -1px 0 #a5baff24,6px 0 26px #01071927!important}
+.ref-global-search{border-radius:14px!important}
+.ref-icon-btn,.ref-rail-link,.ref-create-btn {transition:background-color .16s ease,border-color .16s ease,transform .16s ease!important}
+.ref-rail-link:hover svg,.ref-rail-link.active svg {filter:none!important;transform:none!important}
+.ref-rail-indicator{transition:transform .28s var(--v4-motion)!important}
+/* Clear visual hierarchy and actually readable text at normal zoom. */
+.ref-page-heading h1,.crm-page-heading h1{font-size:clamp(27px,2.25vw,37px)!important;letter-spacing:-1px!important;line-height:1.15!important;color:var(--v4-white)!important}
+.ref-page-heading p,.crm-page-heading p{font-size:13px!important;line-height:1.6!important;color:var(--v4-muted)!important}
+.ref-page-heading{gap:15px!important;margin-bottom:25px!important}
+.ref-eyebrow,.crm-eyebrow,.ref-kicker{font-size:10px!important;letter-spacing:1.35px!important}
+.ref-panel-title h2,.crm-table-header h2,.crm-company-directions-heading h2{font-size:17px!important;color:var(--v4-white)!important;line-height:1.3!important}
+.ref-panel-title p,.crm-table-header p,.crm-company-directions-heading p{font-size:12px!important;color:var(--v4-muted)!important;line-height:1.55!important}
+.ref-panel,.ref-stat,.crm-glass-panel,.crm-client-kpis>div,.crm-kpi-card,.crm-prospect-toolbar,
+.ref-kanban-col,.ref-board-card,.crm-company-directions,.ref-funnel-card,.ref-saved-item{
+  background:linear-gradient(145deg,rgba(23,38,76,.97),rgba(16,28,58,.98))!important;
+  border:1px solid var(--v4-outline)!important;
+  border-radius:var(--v4-radius)!important;
+  box-shadow:0 9px 28px rgba(1,7,24,.24),inset 0 1px 0 rgba(240,246,255,.045)!important;
+  
+}
+.ref-panel:hover,.crm-glass-panel:hover{box-shadow:0 9px 28px rgba(1,7,24,.24),inset 0 1px 0 rgba(240,246,255,.045)!important}
+.ref-panel,.ref-stat,.crm-glass-panel{color:var(--v4-text)!important}
+/* Categories: curated navigation, no raw 300-item list. */
+.crm-company-directions{padding:20px 22px 19px!important;margin-bottom:18px!important;}
+.crm-company-directions-heading{margin-bottom:14px!important}
+.crm-company-directions-heading h2{font-size:18px!important}
+.crm-company-directions-heading p{font-size:12px!important}
+.crm-direction-scroller{overflow-x:auto;scroll-snap-type:none!important;gap:9px!important;padding:0 0 5px!important}
+.crm-direction-bar-wrap::after{display:none!important}
+.crm-directions-summary{font-size:12px!important}
+.crm-direction-chip,.crm-direction-source-tab{
+  border-radius:13px!important;min-height:43px!important;
+  font-size:13px!important;font-weight:700!important;
+  transform:none!important;white-space:nowrap;
+  transition:color .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+.crm-direction-chip{max-width:220px!important;padding:10px 16px!important}
+.crm-direction-chip:hover,.crm-direction-source-tab:hover{transform:none!important}
+.crm-direction-chip.is-active,.crm-direction-source-tab.is-active,.v4-category-tab.is-selected{
+  background:linear-gradient(120deg,#6383ed,#496ad3)!important;
+  border-color:#a3b9ff83!important;color:#fff!important;
+  box-shadow:0 5px 16px #3f64d432!important;
+}
+.crm-direction-chip b,.crm-direction-source-tab b{font-size:11px!important}
+.crm-direction-source-nav{border-radius:19px!important;margin-bottom:22px!important}
+.crm-direction-source-tab{padding:10px 17px!important}
+.crm-company-type-select{min-width:180px!important;flex:0 0 auto!important}
+.crm-company-type-select select{font-size:13px!important}
+/* Board header — real, one-tap direction switcher. */
+.v4-campaign-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;
+  padding:11px 13px;
+  background:rgba(22,36,73,.76);
+  border:1px solid var(--v4-outline);border-radius:19px;
+}
+.v4-campaign-toolbar-label{display:inline-flex;align-items:center;gap:8px;padding:0 13px 0 5px;color:#a8b8d8;font-size:12px;font-weight:700}
+.v4-category-tab{
+  display:inline-flex;align-items:center;gap:9px;min-height:39px;padding:9px 13px;
+  color:#c0cee8;background:#1c2c51;border:1px solid #9fb6e630;border-radius:12px;
+  cursor:pointer;white-space:nowrap;font-size:13px;font-weight:700;transition:background-color .16s ease,border-color .16s ease,color .16s ease!important;
+}
+.v4-category-tab:hover{border-color:#92aaf77d;background:#31497d;color:#fff}
+.v4-category-tab b{color:inherit;font-size:11px;opacity:.85;background:#9eafe520;padding:3px 7px;border-radius:8px}
+/* Kanban: readable 4 columns, calm gradients, comfortable card spacing. */
+.ref-kanban{gap:16px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;align-items:start!important}
+.ref-kanban-col{padding:17px 13px 18px!important;min-height:410px!important}
+.ref-kanban-col header{padding:4px 7px!important;gap:10px!important}
+.ref-kanban-col header strong{font-size:15px!important;font-weight:760!important;letter-spacing:-.25px}
+.ref-col-count{font-size:12px!important;min-height:24px!important;min-width:24px!important;border-radius:8px!important;padding:3px 7px!important;color:#cad8f9!important}
+.ref-col-desc{font-size:11px!important;padding:3px 7px 16px!important;color:#90a2c2!important}
+.ref-col-cards{display:flex!important;flex-direction:column!important;gap:12px!important}
+.ref-board-card{
+  padding:18px!important;min-height:155px!important;
+  border:1px solid rgba(148,172,238,.23)!important;border-radius:18px!important;
+  background:linear-gradient(155deg,#1b2c54,#172546)!important;
+  box-shadow:0 4px 14px #030a222a,inset 0 1px #ffffff07!important;
+  transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease!important;
+  overflow:hidden!important;
+}
+.ref-board-card:hover{transform:translateY(-2px)!important;border-color:#7796f18f!important;box-shadow:0 10px 22px #03092265!important}
+.ref-board-card:active{transform:scale(.99)!important}
+.ref-board-card-overline{margin-bottom:15px!important}
+.ref-card-source{font-size:10px!important;border-radius:8px!important;letter-spacing:.55px;padding:5px 9px!important;color:#afbee6!important}
+.ref-board-card>strong{font-size:15px!important;line-height:1.35!important;color:#f4f7ff!important;font-weight:750!important;letter-spacing:-.22px}
+.ref-board-card>p{font-size:12px!important;line-height:1.5!important;color:#98aacb!important;margin:8px 0 17px!important;min-height:34px!important}
+.ref-board-card-footer{padding-top:12px!important;gap:9px!important;flex-wrap:wrap!important}
+.ref-board-card-footer .ref-avatar{width:30px!important;height:30px!important;font-size:10px!important}
+.ref-board-date{font-size:11px!important;white-space:nowrap;color:#97abcf!important}
+.ref-card-status{font-size:10px!important;border-radius:8px!important;padding:6px 8px!important;color:#bfd0ef}
+.ref-board-empty{font-size:12px!important;padding:40px 15px!important;border-radius:14px!important;color:#93a8d0!important}
+.v4-show-more,.v4-collapse-cards{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid #8da9f642;background:#28407378;color:#d0dcf5;border-radius:13px;font-size:12px;font-weight:700;padding:13px 10px;cursor:pointer;transition:background-color .16s ease,border-color .16s ease}
+.v4-show-more:hover,.v4-collapse-cards:hover{background:#33528a;border-color:#a0b8ff84;color:#fff}
+.v4-collapse-cards{border-color:transparent;background:transparent;color:#8ca0bf;padding:9px}
+.ref-board-help{font-size:12px!important;color:#8a9fc4!important;line-height:1.6!important;margin:20px 4px!important}
+.ref-tab-switch button{font-size:13px!important;padding:12px 17px 14px!important}
+.ref-campaign-note{font-size:11px!important}
+/* Primary CRM screens: labels and columns are readable at default 100% browser zoom. */
+.crm-search-box,.crm-filter-select,.crm-clear-filters{min-height:46px!important;border-radius:13px!important}
+.crm-search-box input,.crm-filter-select select,.crm-clear-filters{font-size:13px!important}
+.crm-filter-select{padding-inline:10px!important}
+.crm-filters-panel,.crm-client-filters{gap:11px!important;padding:13px!important}
+.crm-table-header{padding:23px 24px!important}
+.crm-leads-table thead th,.crm-client-table thead th,.crm-overview-table thead th{font-size:11px!important;letter-spacing:.4px!important;padding-top:15px!important;padding-bottom:15px!important}
+.crm-leads-table td,.crm-client-table td,.crm-overview-table td{font-size:13px!important;padding-top:17px!important;padding-bottom:17px!important}
+.crm-leads-table td strong,.crm-client-table td strong{font-size:13px!important;line-height:1.5!important}
+.crm-leads-table td small,.crm-client-table td small{font-size:11px!important;line-height:1.45!important}
+.crm-company-industry-pill{max-width:230px!important;font-size:11px!important;line-height:1.25!important;padding:5px 10px!important}
+.crm-prospect-toolbar{padding:22px 23px!important}
+.crm-prospect-toolbar strong{font-size:17px!important}
+.crm-prospect-toolbar span{font-size:12px!important}
+.crm-primary-action,.crm-import-action,.crm-secondary-button,.ref-outline-btn{font-size:13px!important;min-height:44px!important;border-radius:13px!important}
+.crm-status-select,.crm-status,.crm-qualification,.crm-source{font-size:11px!important;border-radius:9px!important}
+.ref-stat-value{font-size:clamp(27px,2.5vw,37px)!important}
+.ref-stat-heading,.ref-stat-change,.ref-snapshot-foot,.ref-record-main small{font-size:12px!important}
+.ref-record-main strong{font-size:13px!important}
+.ref-small-tag,.ref-record-status,.ref-date,.ref-plan-tag{font-size:11px!important}
+/* Dialogs: same radius, less expensive glass blur. */
+.crm-detail-modal,.crm-client-modal,.crm-prospect-modal,.ref-search-dialog{border-radius:24px!important}
+.crm-modal-backdrop,.ref-search-backdrop{background:rgba(1,6,21,.83)!important}
+.crm-detail-tabs button{font-size:13px!important}
+/* Responsive: preserve workflow and horizontal scroll at tablet sizes. */
+@media(max-width:1350px){
+  .ref-kanban{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .ref-board-card{min-height:145px!important}
+}
+@media(max-width:850px){
+  .crm-content.ref-content{padding:22px 16px 26px!important}
+  .v4-campaign-toolbar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+  .crm-direction-source-nav{max-width:100%!important}
+  .ref-kanban{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:630px){
+  .crm-content.ref-content{padding:19px 13px 25px!important}
+  .ref-kanban{grid-template-columns:repeat(4,minmax(270px,1fr))!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:11px!important;padding-bottom:10px!important}
+  .ref-kanban-col{scroll-snap-align:start}
+  .ref-page-heading h1,.crm-page-heading h1{font-size:27px!important}
+  .ref-page-heading p,.crm-page-heading p{font-size:12px!important}
+  .crm-company-directions{padding:16px!important}
+  .crm-company-directions-heading{align-items:flex-start!important}
+  .crm-directions-summary{display:none!important}
+  .crm-direction-source-tab{font-size:11px!important;gap:4px;padding:9px 5px!important}
+  .crm-direction-chip{font-size:12px!important}
+  .v4-campaign-toolbar-label{padding-right:5px;font-size:11px}
+  .v4-category-tab{font-size:12px;padding:9px 11px}
+  .ref-board-card{padding:17px!important}
+  .crm-detail-modal,.crm-client-modal,.crm-prospect-modal{border-radius:24px 24px 0 0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .ref-rail-indicator,.ref-board-card,.crm-direction-chip,.crm-direction-source-tab,.v4-category-tab{transition:none!important}
+}

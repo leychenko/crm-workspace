@@ -1,0 +1,248 @@
+:root {
+  --workspace-bg: #0f151f;
+  --workspace-surface: #171f2c;
+  --workspace-raised: #202b3c;
+  --workspace-line: #2b384a;
+  --workspace-text: #eef3fa;
+  --workspace-muted: #a8b6c9;
+  --workspace-accent: #9bc1ff;
+  --workspace-nav-width: 224px;
+  --v4-outline: var(--workspace-line);
+  --v4-muted: var(--workspace-muted);
+}
+
+.crm-liquid-shell {
+  background: var(--workspace-bg) !important;
+}
+
+.crm-sidebar.ref-rail {
+  width: var(--workspace-nav-width) !important;
+  min-height: 0 !important;
+  padding: 16px 12px 12px !important;
+  align-items: stretch !important;
+  background: #121a26 !important;
+  border-right: 1px solid var(--workspace-line) !important;
+  box-shadow: none !important;
+  overflow: auto;
+}
+
+.crm-workspace-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 4px 17px;
+  color: var(--workspace-text);
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 14px;
+}
+
+.crm-workspace-brand img {
+  display: block;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.crm-nav-group {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 16px;
+}
+
+.crm-nav-label {
+  color: var(--workspace-muted);
+  font-size: 11px;
+  font-weight: 650;
+  padding: 5px 10px;
+}
+
+.crm-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #c4d0e0;
+  font-size: 13px;
+  font-weight: 550;
+  text-align: left;
+}
+
+.crm-nav-button svg {
+  color: var(--workspace-muted);
+  flex: none;
+}
+
+.crm-nav-button:hover {
+  background: var(--workspace-raised);
+  color: var(--workspace-text);
+}
+
+.crm-nav-button[aria-current="page"] {
+  border-color: #395783;
+  background: #223552;
+  color: #e8f1ff;
+}
+
+.crm-nav-button[aria-current="page"] svg { color: var(--workspace-accent); }
+
+.crm-nav-account {
+  display: grid;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--workspace-line);
+}
+
+.crm-account-name {
+  overflow: hidden;
+  padding-inline: 10px;
+  color: var(--workspace-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.crm-main {
+  margin-left: var(--workspace-nav-width) !important;
+  width: calc(100% - var(--workspace-nav-width)) !important;
+  min-width: 0;
+}
+
+.crm-topbar.ref-header {
+  background: #121a26 !important;
+  border-color: var(--workspace-line) !important;
+}
+
+.ref-header-left {
+  min-width: 0;
+  flex: 0 1 auto;
+  font-size: 13px;
+}
+
+.ref-header-left strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ref-header-right { gap: 8px; }
+
+.ref-global-search {
+  color: var(--workspace-muted);
+  background: var(--workspace-surface);
+  border-color: var(--workspace-line);
+  border-radius: 8px !important;
+  font-size: 12px;
+}
+
+.ref-create-btn {
+  background: #3265bf !important;
+  border-color: #5483d3 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: 12px;
+}
+
+.crm-content.ref-content {
+  padding: 28px clamp(16px, 2.4vw, 40px) 24px !important;
+}
+
+.ref-panel, .ref-stat, .crm-glass-panel, .crm-client-kpis > div, .crm-kpi-card,
+.crm-prospect-toolbar, .ref-kanban-col, .crm-company-directions,
+.ref-funnel-card, .ref-saved-item, .crm-detail-modal, .crm-client-modal,
+.crm-prospect-modal, .ref-search-dialog, .ref-notif-popover,
+.crm-auth-card, .crm-setup-card {
+  background: var(--workspace-surface) !important;
+  border-color: var(--workspace-line) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.ref-board-card {
+  background: var(--workspace-raised) !important;
+  border-color: var(--workspace-line) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+.ref-panel-title p, .crm-table-header p, .ref-stat-heading,
+.ref-snapshot-foot, .ref-date, .ref-chart-legend, .ref-chart-ticks {
+  color: var(--workspace-muted);
+}
+
+.ref-overview-top { display: block; }
+
+.ref-overview-side {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ref-overview-side .ref-stat, .ref-overview-side .ref-snapshot-card {
+  min-height: 136px;
+  grid-column: auto;
+}
+
+.ref-overview-side .ref-stat-clickable:hover {
+  background: var(--workspace-raised) !important;
+  border-color: #476591 !important;
+}
+
+.ref-featured-panel { min-height: 0; padding-bottom: 16px; }
+.ref-overview-screen .ref-trend svg { max-height: 235px; }
+
+.crm-liquid-shell :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--workspace-accent);
+  outline-offset: 2px;
+}
+
+/* Keep large content static. Animate only small, newly opened controls. */
+.crm-liquid-shell :is(.ref-stat, .ref-board-card, .ref-record, .ref-heatmap-cell, .crm-glass-panel) {
+  transition: none !important;
+}
+
+.crm-liquid-shell :is(.ref-stat, .ref-board-card, .ref-record, .ref-heatmap-cell):hover,
+.crm-liquid-shell :is(.ref-create-btn, .ref-icon-btn, .crm-direction-chip, .crm-direction-source-tab):hover {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ref-search-dialog, .ref-notif-popover, .crm-prospect-modal, .crm-toast {
+    animation: workspace-reveal 120ms ease-out both;
+  }
+}
+
+@keyframes workspace-reveal {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 950px) {
+  .crm-main { margin-left: 0 !important; width: 100% !important; }
+  .crm-sidebar.ref-rail {
+    visibility: hidden;
+    transition: none !important;
+    padding-top: 18px !important;
+  }
+  .crm-sidebar.ref-rail.crm-sidebar-open { visibility: visible; }
+  .crm-workspace-brand { padding-bottom: 24px; }
+  .crm-sidebar.ref-rail .ref-rail-close { top: 55px; right: 12px; }
+}
+
+@media (max-width: 710px) {
+  .crm-topbar.ref-header { gap: 8px !important; padding-inline: 10px !important; }
+  .ref-header-left { flex-shrink: 1; gap: 6px; }
+  .ref-menu-button { flex: none; }
+  .ref-global-search { min-width: 36px; flex: 0 0 36px; justify-content: center; }
+  .ref-header-right { gap: 5px; }
+  .ref-overview-side { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .ref-overview-side .ref-snapshot-card { grid-column: 1 / -1; }
+}

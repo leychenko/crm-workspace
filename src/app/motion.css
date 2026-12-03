@@ -1,0 +1,203 @@
+/* Client Workspace Motion Edition
+   Visual layer only. Business data / API endpoints / Supabase rules stay untouched.
+   Composited transforms + opacity for responsive, low-overhead motion. */
+:root {
+  --motion-ease: cubic-bezier(.22,1,.36,1);
+  --motion-ease-out: cubic-bezier(.16,1,.3,1);
+  --motion-quick: 180ms;
+  --motion-standard: 330ms;
+  --motion-long: 620ms;
+}
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid #82f8ff !important; outline-offset: 3px;
+}
+
+/* Immersive dark glass canvas. Restrained, layered glows replace blinking effects. */
+.crm-liquid-shell {
+  background:
+    radial-gradient(ellipse 62% 65% at 78% -10%,rgba(43,111,221,.23),transparent 70%),
+    radial-gradient(ellipse 48% 55% at 8% 92%,rgba(30,200,209,.10),transparent 74%),
+    linear-gradient(125deg,#050a17 0%,#09172d 52%,#071324 100%);
+  color:#eef6ff;
+}
+.crm-liquid-shell::before { opacity:.17; background-size:56px 56px; }
+.crm-background-glow { pointer-events:none; animation:crm-ambient 20s ease-in-out infinite alternate; will-change:transform; }
+.crm-background-glow-b { animation-duration:25s; animation-direction:alternate-reverse; }
+@keyframes crm-ambient { 0%{transform:translate3d(-2%,1%,0) scale(1)} 100%{transform:translate3d(3%,-2%,0) scale(1.08)} }
+
+/* Sidebar feels anchored while the active selection glides around it. */
+.crm-sidebar {
+  background:linear-gradient(155deg,rgba(14,28,51,.94),rgba(7,19,37,.96));
+  border:1px solid rgba(148,196,238,.17);
+  box-shadow:0 20px 80px rgba(0,0,0,.30), inset 0 1px rgba(255,255,255,.09);
+  backdrop-filter:blur(30px) saturate(130%);
+  -webkit-backdrop-filter:blur(30px) saturate(130%);
+}
+.crm-brand-icon img { filter:drop-shadow(0 4px 15px rgba(75,193,255,.26)); }
+.crm-nav-item {
+  position:relative; isolation:isolate; overflow:hidden;
+  transition:color var(--motion-standard) ease, border-color var(--motion-standard) ease,
+    background var(--motion-standard) ease, transform var(--motion-standard) var(--motion-ease),
+    box-shadow var(--motion-standard) ease;
+}
+.crm-nav-item::before {
+  content:""; position:absolute;left:0;top:22%;height:56%;width:3px;border-radius:10px;
+  background:linear-gradient(#9dffff,#58a7ff);opacity:0;transform:scaleY(.25);
+  transition:opacity var(--motion-standard),transform var(--motion-standard) var(--motion-ease);
+}
+.crm-nav-item:hover:not(.active) { transform:translateX(3px); background:rgba(111,182,242,.08); }
+.crm-nav-item.active {
+  background:linear-gradient(105deg,rgba(76,158,238,.20),rgba(71,116,184,.10));
+  border-color:rgba(113,212,246,.32);
+  box-shadow:inset 0 1px rgba(184,234,255,.14),0 8px 24px rgba(12,44,100,.20);
+}
+.crm-nav-item.active::before { opacity:1; transform:scaleY(1); }
+.crm-nav-item.active svg { filter:none; }
+.crm-sidebar-user button, .crm-topbar button, .crm-icon-button { transition:transform var(--motion-standard) var(--motion-ease),background var(--motion-standard),border-color var(--motion-standard),color var(--motion-standard),box-shadow var(--motion-standard); }
+.crm-sidebar-user button:hover, .crm-icon-button:hover { transform:translateY(-2px); }
+
+/* Premium, legible header */
+.crm-topbar {
+  background:rgba(8,18,35,.81);border-color:rgba(147,194,232,.14);
+  box-shadow:0 7px 40px rgba(0,0,0,.12);
+  backdrop-filter:blur(24px) saturate(160%); -webkit-backdrop-filter:blur(24px) saturate(160%);
+}
+.crm-product-switcher { background:rgba(4,14,29,.70); border-color:rgba(151,201,245,.19); box-shadow:inset 0 1px rgba(255,255,255,.07); }
+.crm-product-switcher button { transition:background var(--motion-standard),color var(--motion-standard),border-color var(--motion-standard),transform var(--motion-standard) var(--motion-ease),box-shadow var(--motion-standard); }
+.crm-product-switcher button:hover { transform:translateY(-1px); }
+.crm-product-switcher button.active { background:linear-gradient(120deg,#8af5f3,#66b9ef); border-color:rgba(225,255,255,.82); color:#06172c; box-shadow:0 3px 14px rgba(44,180,223,.19),inset 0 1px rgba(255,255,255,.76); }
+.crm-refresh-button:hover { transform:translateY(-1px);box-shadow:0 8px 20px rgba(5,126,207,.17),inset 0 1px rgba(255,255,255,.15); }
+.crm-connection-pill.is-live i { animation:crm-live-breathe 3s ease-in-out infinite; }
+@keyframes crm-live-breathe { 0%,100%{box-shadow:0 0 0 0 rgba(69,244,169,.38)} 50%{box-shadow:0 0 0 5px rgba(69,244,169,0)} }
+
+/* Page-change animation fallback, while View Transitions handles exit + enter. */
+.crm-page-stage { animation:crm-page-enter .48s var(--motion-ease-out) both; min-width:0; view-transition-name:crm-page; }
+@keyframes crm-page-enter { from {opacity:.38; transform:translate3d(0,13px,0) scale(.994)} to {opacity:1;transform:translate3d(0,0,0) scale(1)} }
+::view-transition-old(crm-page) { animation:crm-route-out .23s ease both; }
+::view-transition-new(crm-page) { animation:crm-route-in .45s var(--motion-ease-out) both; }
+@keyframes crm-route-out { to{opacity:0;transform:translate3d(-9px,0,0) scale(.99);filter:blur(2px)} }
+@keyframes crm-route-in { from{opacity:0;transform:translate3d(17px,4px,0) scale(.99);filter:blur(3px)} to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)} }
+
+/* Content typography and surfaces */
+.crm-content { max-width:1840px; }
+.crm-page-heading h1 { letter-spacing:-.045em; text-wrap:balance; }
+.crm-page-heading p { line-height:1.65; }
+.crm-eyebrow { letter-spacing:.18em; }
+.crm-glass-panel,.crm-kpi-card,.crm-client-kpis>div {
+  border-color:rgba(167,213,241,.19);
+  background:linear-gradient(143deg,rgba(19,43,72,.87),rgba(11,28,54,.82));
+  box-shadow:0 15px 40px rgba(0,0,0,.10),inset 0 1px rgba(217,245,255,.07);
+  transition:transform .4s var(--motion-ease),border-color .32s ease,
+    background .32s ease,box-shadow .4s var(--motion-ease);
+}
+.crm-glass-panel:hover { border-color:rgba(154,226,252,.29); }
+.crm-kpi-card { isolation:isolate; position:relative; }
+.crm-kpi-card::after {
+  content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse 85% 80% at 100% 0%,rgba(99,212,246,.15),transparent 75%);
+  opacity:0;transition:opacity .42s ease;
+}
+.crm-kpi-card:hover { transform:translateY(-5px); border-color:rgba(143,233,252,.43); box-shadow:0 25px 52px rgba(0,0,0,.20),0 0 29px rgba(54,146,209,.09),inset 0 1px rgba(227,253,255,.14); }
+.crm-kpi-card:hover::after { opacity:1; }
+.crm-kpi-clickable:active, .crm-primary-action:active, .crm-secondary-button:active { transform:translateY(0) scale(.985); }
+.crm-kpi-number, .crm-client-kpis strong, .crm-pipeline-stage strong { font-variant-numeric:tabular-nums; }
+.crm-animated-number { display:inline-block; font-variant-numeric:tabular-nums; }
+.crm-kpi-sparkline path { stroke-dasharray:160;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--motion-ease); }
+.crm-kpi-card:hover .crm-kpi-sparkline path { stroke-dashoffset:15; }
+.crm-glass-icon, .crm-panel-icon { transition:transform .55s var(--motion-ease),filter .4s ease; }
+.crm-kpi-card:hover .crm-glass-icon, .crm-glass-panel:hover .crm-panel-icon { transform:translateY(-2px) rotate(-3deg); filter:brightness(1.1); }
+
+/* Tables stay snappy even with frequent 10s refresh. */
+.crm-client-table tbody tr,.crm-leads-table tbody tr,.crm-overview-table tbody tr {
+  transition:background-color .2s ease,box-shadow .2s ease;
+}
+.crm-client-table tbody tr:hover,.crm-leads-table tbody tr:hover,.crm-overview-table tbody tr:hover { background:rgba(84,180,233,.10); }
+.crm-syncai-row,.crm-recent-row,.crm-breakdown-source,.crm-pipeline-stage,.crm-attention-list button,
+.crm-card-link,.crm-text-button,.crm-clear-filters,.crm-copy-button,.crm-import-action,.crm-primary-action,.crm-secondary-button {
+  transition:transform .29s var(--motion-ease),background .26s ease,border-color .26s ease,box-shadow .29s var(--motion-ease),color .26s ease,opacity .26s ease;
+}
+.crm-syncai-row:hover,.crm-recent-row:hover,.crm-attention-list button:hover { transform:translateX(3px); }
+.crm-breakdown-source:hover,.crm-pipeline-stage:hover { transform:translateY(-3px); }
+.crm-card-link:hover svg,.crm-text-button:hover svg,.crm-breakdown-source:hover svg { transform:translateX(3px); }
+.crm-card-link svg,.crm-text-button svg,.crm-breakdown-source svg { transition:transform .29s var(--motion-ease); }
+.crm-search-box,.crm-filter-select { transition:border-color .25s ease,box-shadow .3s ease,background .25s ease; }
+.crm-search-box:focus-within,.crm-filter-select:focus-within { border-color:rgba(113,229,251,.71);box-shadow:0 0 0 4px rgba(37,183,230,.10);background:rgba(14,54,86,.68); }
+.crm-status,.crm-qualification,.crm-client-status { transition:background .25s,border-color .25s,box-shadow .25s; }
+.crm-syncai-row-new,.crm-client-row-never-opened { animation-duration:4s !important; }
+
+/* Overlay entering/leaving, including click-outside and Escape closures. */
+.crm-modal-backdrop { animation:crm-overlay-in .28s ease both; }
+.crm-modal-backdrop > section { animation:crm-dialog-in .46s var(--motion-ease-out) both;transform-origin:center 40%; }
+@keyframes crm-overlay-in { from{opacity:0;background:rgba(1,8,18,0)} to{opacity:1;background:rgba(1,8,18,.75)} }
+@keyframes crm-dialog-in { from{opacity:0;transform:translate3d(0,23px,0) scale(.965);filter:blur(4px)} to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)} }
+.crm-overlay-leaving .crm-modal-backdrop { pointer-events:none;animation:crm-overlay-out .24s ease forwards; }
+.crm-overlay-leaving .crm-modal-backdrop > section {animation:crm-dialog-out .24s ease forwards; }
+@keyframes crm-overlay-out { to{opacity:0} }
+@keyframes crm-dialog-out { to{opacity:0;transform:translate3d(0,13px,0) scale(.98);filter:blur(2px)} }
+.crm-detail-tabs button,.crm-client-modal button { transition:transform .25s var(--motion-ease),background .25s,border-color .25s,color .25s; }
+.crm-detail-tabs button:hover:not(.active) { transform:translateY(-1px); }
+.crm-detail-body-modern > section,.crm-client-modal-body > section { animation:crm-tab-fade .26s var(--motion-ease-out) both; }
+@keyframes crm-tab-fade { from{opacity:0;transform:translateY(5px)} to{opacity:1;transform:translateY(0)} }
+.crm-toast { animation:crm-toast-enter .5s var(--motion-ease-out) both; }
+@keyframes crm-toast-enter { from{opacity:0;transform:translate3d(0,18px,0) scale(.94)} to{opacity:1;transform:translate3d(0,0,0) scale(1)} }
+
+/* Responsive gestures and performance */
+@media(max-width:1080px) {
+  .crm-sidebar { transition:transform .44s var(--motion-ease),box-shadow .44s ease; }
+  .crm-mobile-backdrop { animation:crm-overlay-in .3s ease both; }
+}
+@media(max-width:760px) {
+  .crm-kpi-card:hover { transform:translateY(-2px); }
+  .crm-background-glow { animation:none; }
+  .crm-modal-backdrop > section { animation-duration:.35s; }
+  .crm-page-stage { animation-duration:.34s; }
+  .crm-topbar { backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  html{scroll-behavior:auto}
+  .crm-liquid-shell *, .crm-liquid-shell *::before,.crm-liquid-shell *::after,
+  .crm-auth-screen *, .crm-auth-screen *::before,.crm-auth-screen *::after {
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+  ::view-transition-old(crm-page),::view-transition-new(crm-page){animation-duration:.01ms!important}
+}
+
+/* Staggered choreography (only on initial route mount, never on each data poll). */
+.crm-page-stage .crm-page-heading { animation:crm-content-lift .54s var(--motion-ease-out) both; }
+.crm-page-stage .crm-kpi-grid > :nth-child(1) { animation:crm-content-lift .55s .05s var(--motion-ease-out) both; }
+.crm-page-stage .crm-kpi-grid > :nth-child(2) { animation:crm-content-lift .55s .10s var(--motion-ease-out) both; }
+.crm-page-stage .crm-kpi-grid > :nth-child(3) { animation:crm-content-lift .55s .15s var(--motion-ease-out) both; }
+.crm-page-stage .crm-kpi-grid > :nth-child(4) { animation:crm-content-lift .55s .20s var(--motion-ease-out) both; }
+.crm-page-stage .crm-reference-grid,.crm-page-stage .crm-client-kpis,.crm-page-stage .crm-filters-panel,.crm-page-stage .crm-client-filters { animation:crm-content-lift .65s .13s var(--motion-ease-out) both; }
+.crm-page-stage .crm-analytics-row,.crm-page-stage .crm-table-panel,.crm-page-stage .crm-client-list-panel { animation:crm-content-lift .68s .20s var(--motion-ease-out) both; }
+@keyframes crm-content-lift { from{opacity:0;transform:translate3d(0,12px,0)} to{opacity:1;transform:translate3d(0,0,0)} }
+
+/* Elegant feedback with no perpetual distracting card movement. */
+.crm-primary-action,.crm-primary-button { position:relative; overflow:hidden; }
+.crm-primary-action::after,.crm-primary-button::after {
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,.2) 48%,transparent 73%);
+  transform:translateX(-120%); transition:transform .7s var(--motion-ease);
+}
+.crm-primary-action:hover::after,.crm-primary-button:hover::after {transform:translateX(120%)}
+.crm-upload-zone { transition:border-color .28s,background .28s,transform .28s var(--motion-ease); }
+.crm-upload-zone:hover { transform:translateY(-2px); border-color:rgba(145,248,255,.9); }
+.crm-auth-card { animation:crm-dialog-in .62s var(--motion-ease-out) both; }
+.crm-loading-glass { animation:crm-loading-in .6s var(--motion-ease-out) both; }
+@keyframes crm-loading-in { from{opacity:0;transform:scale(.8)} to{opacity:1;transform:scale(1)} }
+::selection { background:rgba(70,207,234,.32);color:#fff; }
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+  .crm-topbar,.crm-sidebar { background-color:#0b1a31; }
+  .crm-glass-panel,.crm-kpi-card { background-color:#102540; }
+}
+@media(prefers-reduced-motion:reduce){
+  .crm-page-stage .crm-page-heading,.crm-page-stage .crm-kpi-grid > *,
+  .crm-page-stage .crm-reference-grid,.crm-page-stage .crm-client-kpis,
+  .crm-page-stage .crm-filters-panel,.crm-page-stage .crm-client-filters,
+  .crm-page-stage .crm-analytics-row,.crm-page-stage .crm-table-panel,
+  .crm-page-stage .crm-client-list-panel {animation:none!important}
+}

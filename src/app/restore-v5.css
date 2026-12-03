@@ -1,0 +1,81 @@
+/* V5 — Clear typography, true spacing, legible diagnostics and form cards.
+   Applies only to customer-facing presentation. Original data and APIs remain untouched. */
+:root{--crm-v5-card:#1b2c51;--crm-v5-line:rgba(146,173,245,.21);--crm-v5-subtle:#a1b4d6;--crm-v5-ink:#f4f7ff}
+/* No second raw-category selector — the quick pills are the canonical category control. */
+.crm-company-directions{padding:22px 26px!important;border-radius:23px!important}
+.crm-direction-scroller{gap:10px!important;scrollbar-width:none!important}
+.crm-direction-scroller::-webkit-scrollbar{display:none}
+.crm-direction-chip{min-height:46px!important;border-radius:14px!important;font-size:14px!important;padding:11px 17px!important}
+.crm-filters-panel{display:flex!important;align-items:center;gap:12px!important;flex-wrap:wrap}
+.crm-filters-panel .crm-search-box{flex:1 1 360px;min-width:210px}
+.crm-filters-panel .crm-filter-select{flex:0 0 auto}
+/* Dialog geometry: header and body don't touch edges, and sections have breathing room. */
+.crm-modal-backdrop{padding:24px!important}
+.crm-lead-detail-modal{
+  width:min(1050px,calc(100vw - 48px))!important;
+  max-height:min(91dvh,1000px)!important;
+  border-radius:26px!important;
+  border:1px solid rgba(161,187,255,.29)!important;
+  box-shadow:0 32px 100px rgba(1,7,25,.72)!important;
+  overflow:hidden!important;
+}
+.crm-lead-detail-modal .crm-detail-header-modern{padding:26px 31px!important;min-height:108px!important;gap:18px!important}
+.crm-lead-detail-modal .crm-detail-identity{gap:17px!important}
+.crm-lead-detail-modal .crm-detail-identity h2{font-size:clamp(23px,2vw,28px)!important;line-height:1.25!important;margin:5px 0 6px!important}
+.crm-lead-detail-modal .crm-detail-identity p{font-size:13px!important;line-height:1.5!important}
+.crm-lead-detail-modal .crm-detail-tabs{padding:14px 26px!important;gap:10px!important;overflow-x:auto;flex-shrink:0;scrollbar-width:thin}
+.crm-lead-detail-modal .crm-detail-tabs button{min-height:44px!important;height:auto!important;padding:11px 17px!important;font-size:13px!important;font-weight:740!important;border-radius:13px!important;white-space:nowrap;gap:10px!important}
+.crm-lead-detail-modal .crm-detail-body-modern{padding:29px 31px 35px!important;overscroll-behavior:contain;scrollbar-width:thin}
+.crm-lead-detail-modal .crm-detail-footer{padding:17px 30px!important;flex-shrink:0}
+.crm-lead-detail-modal .crm-detail-section{margin-top:26px!important;padding-top:24px!important;border-top:1px solid rgba(152,178,239,.16)!important}
+.crm-lead-detail-modal .crm-detail-section-first{margin-top:0!important;padding-top:0!important;border-top:0!important}
+.crm-lead-detail-modal .crm-detail-section-title{margin:0 0 18px!important;gap:12px!important;min-height:25px}
+.crm-lead-detail-modal .crm-detail-section-title h3{font-size:17px!important;line-height:1.35!important;letter-spacing:-.3px;font-weight:760!important;color:var(--crm-v5-ink)!important}
+.crm-lead-detail-modal .crm-detail-section-title svg{flex:0 0 auto}
+.crm-lead-detail-modal .crm-detail-summary-grid{gap:13px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.crm-lead-detail-modal .crm-detail-card{padding:19px 20px!important;min-height:105px;border-radius:17px!important;background:linear-gradient(135deg,#1e3257,#1a2a4b)!important;border:1px solid var(--crm-v5-line)!important}
+.crm-lead-detail-modal .crm-detail-card-heading span{font-size:12px!important}
+.crm-lead-detail-modal .crm-detail-card strong{font-size:15px!important;margin-top:9px!important;color:var(--crm-v5-ink)!important}
+.crm-lead-detail-modal .crm-detail-card small{font-size:12px!important}
+.crm-lead-detail-modal .crm-detail-meta-row{padding:14px 18px!important;margin-top:17px!important;border-radius:15px!important;font-size:12px!important}
+.crm-lead-detail-modal .crm-status-editor-modern{border-radius:17px!important;padding:21px!important;gap:17px!important}
+.crm-lead-detail-modal .crm-status-editor p{font-size:12px!important;line-height:1.6!important}
+.crm-lead-detail-modal .crm-detail-summary-text{display:block;font-size:15px!important;line-height:1.8!important;margin:0!important;padding:18px 21px!important;border:1px solid var(--crm-v5-line)!important;background:#1b2c51!important;border-radius:17px!important;color:#dce7ff!important}
+/* Diagnosis: two-column premium cards, rather than six cramped flat full-width strips. */
+.crm-lead-detail-modal .crm-diagnosis-content-modern{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:15px!important;margin-top:0!important;align-items:stretch}
+.crm-lead-detail-modal .crm-diagnosis-content-modern>div{display:flex!important;flex-direction:column!important;gap:9px!important;margin:0!important;padding:22px 23px!important;min-width:0;border-radius:18px!important;border:1px solid var(--crm-v5-line)!important;background:linear-gradient(145deg,#20345b,#192a4c)!important;box-shadow:inset 0 1px rgba(255,255,255,.045)!important;overflow-wrap:anywhere}
+.crm-lead-detail-modal .crm-diagnosis-content-modern>div.crm-diagnosis-primary,.crm-lead-detail-modal .crm-diagnosis-content-modern>div.crm-diagnosis-wide{grid-column:1/-1!important}
+.crm-lead-detail-modal .crm-diagnosis-content-modern label{display:block!important;font-size:11px!important;line-height:1.5!important;letter-spacing:.85px!important;margin:0!important;color:#8db8ff!important;font-weight:800!important}
+.crm-lead-detail-modal .crm-diagnosis-content-modern p,.crm-lead-detail-modal .crm-diagnosis-content-modern ol{font-size:14px!important;line-height:1.8!important;color:#e0e9fb!important;margin:0!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.crm-lead-detail-modal .crm-diagnosis-content-modern ol{padding-left:23px!important}
+.crm-lead-detail-modal .crm-diagnosis-content-modern li{padding-left:4px;margin:5px 0!important}
+/* Form responses: all original questions visible with translated labels, 2-column roomy cards. */
+.crm-lead-detail-modal .crm-form-answer-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:0!important}
+.crm-lead-detail-modal .crm-form-answer-grid>.crm-form-answer{border:1px solid var(--crm-v5-line)!important;border-radius:18px!important;background:linear-gradient(145deg,#213658,#1a2d50)!important;padding:19px 21px!important;min-height:96px;min-width:0;box-shadow:inset 0 1px rgba(255,255,255,.045)!important;transition:border-color .17s ease,background-color .17s ease!important;transform:none!important}
+.crm-lead-detail-modal .crm-form-answer-grid>.crm-form-answer:hover{border-color:rgba(161,189,255,.42)!important;background:#263d67!important;transform:none!important}
+.crm-lead-detail-modal .crm-form-answer-grid span{display:block!important;font-size:12px!important;line-height:1.5!important;color:#a7bad9!important;text-transform:none!important;margin:0 0 9px!important}
+.crm-lead-detail-modal .crm-form-answer-grid strong{display:block!important;margin:0!important;font-size:15px!important;line-height:1.5!important;font-weight:740!important;color:#f4f7ff!important;overflow-wrap:anywhere}
+.crm-form-show-all{margin-left:auto;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;background:rgba(91,122,220,.2);border:1px solid rgba(142,171,249,.32);border-radius:12px;padding:9px 12px;color:#c9d9ff;cursor:pointer;font-size:12px;font-weight:750;transition:background-color .15s ease,border-color .15s ease}
+.crm-form-show-all:hover{background:rgba(91,122,220,.35);border-color:#8faaff;color:#fff}
+.crm-lead-detail-modal .crm-answer-extra{margin-top:17px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.crm-lead-detail-modal .crm-answer-extra>div,.crm-lead-detail-modal .crm-research-grid>div{padding:18px 20px!important;border-radius:17px!important;min-height:86px!important;border:1px solid var(--crm-v5-line)!important}
+.crm-lead-detail-modal .crm-answer-extra strong,.crm-lead-detail-modal .crm-research-grid strong{font-size:14px!important;line-height:1.55!important}
+.crm-lead-detail-modal .crm-research-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+/* The info tabs remain animated but no heavy blur or delayed giant document snapshots. */
+.crm-lead-detail-modal .crm-motion-tab-panel{filter:none!important}
+
+@media(max-width:760px){
+ .crm-modal-backdrop{padding:9px!important;align-items:end!important}
+ .crm-lead-detail-modal{width:100%!important;max-height:95dvh!important;border-radius:22px 22px 0 0!important}
+ .crm-lead-detail-modal .crm-detail-header-modern{padding:18px!important;min-height:auto!important}
+ .crm-lead-detail-modal .crm-detail-identity h2{font-size:21px!important}
+ .crm-lead-detail-modal .crm-detail-tabs{padding:9px 13px!important;gap:5px!important}
+ .crm-lead-detail-modal .crm-detail-tabs button{padding:10px 12px!important;font-size:12px!important}
+ .crm-lead-detail-modal .crm-detail-body-modern{padding:20px 16px 27px!important}
+ .crm-lead-detail-modal .crm-detail-summary-grid,.crm-lead-detail-modal .crm-diagnosis-content-modern,.crm-lead-detail-modal .crm-form-answer-grid,.crm-lead-detail-modal .crm-answer-extra,.crm-lead-detail-modal .crm-research-grid{grid-template-columns:1fr!important}
+ .crm-lead-detail-modal .crm-detail-section{padding-top:20px!important;margin-top:20px!important}
+ .crm-lead-detail-modal .crm-detail-footer{padding:12px 17px!important}
+ .crm-lead-detail-modal .crm-status-editor-modern{flex-wrap:wrap}
+ .crm-lead-detail-modal .crm-form-answer-grid>.crm-form-answer{min-height:76px}
+ .crm-form-show-all{font-size:11px;padding:8px 9px}
+}
